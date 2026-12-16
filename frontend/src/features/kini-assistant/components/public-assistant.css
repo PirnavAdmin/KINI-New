@@ -1,0 +1,33 @@
+/* Override global button[aria-label*="assistant" i] gradient rules from
+   dashboard-polish.css exclusively on the public D3 assistant presentation. */
+html body button[data-public-assistant="launcher"] {
+  background: #071A2B !important;
+  color: #F39924 !important;
+  box-shadow: 0 8px 24px rgba(7, 26, 43, 0.3) !important;
+}
+
+html body button[data-public-assistant="launcher"]:hover {
+  background: #0F2E49 !important;
+}
+
+html body button[data-public-assistant="close"] {
+  background: transparent !important;
+  color: #475569 !important;
+  box-shadow: none !important;
+}
+
+html body button[data-public-assistant="close"]:hover {
+  background: #FAF9F6 !important;
+  color: #071A2B !important;
+}
+
+html.dark body button[data-public-assistant="close"] {
+  background: transparent !important;
+  color: #CBD5E1 !important;
+  box-shadow: none !important;
+}
+
+html.dark body button[data-public-assistant="close"]:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #FFFFFF !important;
+}
