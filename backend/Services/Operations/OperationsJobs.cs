@@ -118,28 +118,41 @@ namespace TalentSphereAPI.Services.Operations
         {
             if (!_config.GetValue("PlatformOperations:JobsEnabled", true)) return;
             var emailEnabled = _config.GetValue("PlatformOperations:EmailWorkerEnabled", true);
-            await Task.Delay(TimeSpan.FromSeconds(20), stoppingToken);
+            // Let the application finish starting first; a shutdown during this wait is not an error.
+            if (!await BackgroundJobErrors.DelayAsync(TimeSpan.FromSeconds(20), stoppingToken)) return;
             while (!stoppingToken.IsCancellationRequested)
             {
                 await RunAsync<AnnouncementService>("announcements", (s, ct) => s.ProcessDueAsync(ct), stoppingToken);
                 await RunAsync<SupportSlaMonitor>("support SLA", (s, ct) => s.ProcessAsync(ct), stoppingToken);
                 if (emailEnabled) await RunAsync<EmailOutboxProcessor>("email outbox", (s, ct) => s.ProcessAsync(20, ct), stoppingToken);
-                try { await Task.Delay(TimeSpan.FromSeconds(60), stoppingToken); }
-                catch (OperationCanceledException) { break; }
+                if (_stopped.Count == (emailEnabled ? 3 : 2)) return;   // every job hit a schema error
+                if (!await BackgroundJobErrors.DelayAsync(TimeSpan.FromSeconds(60), stoppingToken)) break;
             }
         }
 
+        // Jobs stopped after a permanent schema error (missing table/column): retrying every minute cannot fix it.
+        private readonly HashSet<string> _stopped = new();
+
         private async Task RunAsync<T>(string name, Func<T, CancellationToken, Task<int>> job, CancellationToken ct) where T : notnull
         {
+            if (_stopped.Contains(name)) return;
             try
             {
                 using var scope = _scopes.CreateScope();
                 await job(scope.ServiceProvider.GetRequiredService<T>(), ct);
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested) { }
+            catch (Exception ex) when (BackgroundJobErrors.IsSchemaError(ex))
+            {
+                _stopped.Add(name);
+                _log.LogCritical("Platform operations job '{Job}' stopped: the database schema does not match this backend build ({DbError}). " +
+                                 "Apply the pending database update, then restart the backend.", name, BackgroundJobErrors.Describe(ex));
+            }
             catch (Exception ex)
             {
-                _log.LogError("Platform operations job '{Job}' failed: {Error}", name, ex.GetType().Name);
+                // Transient errors are retried on the next one-minute cycle; queued emails keep their own retry schedule.
+                _log.LogError("Platform operations job '{Job}' failed: {Error} ({DbError}), transient: {Transient}",
+                    name, ex.GetType().Name, BackgroundJobErrors.Describe(ex), BackgroundJobErrors.IsTransient(ex));
             }
         }
     }

@@ -703,6 +703,15 @@ var useForwardedHeaders = builder.Services.AddTrustedProxies(builder.Configurati
 
 var app = builder.Build();
 
+// Database readiness, before the seeders and before any background job or endpoint starts (they start in app.Run).
+// Migrations are never applied here: if the schema does not match this build, the process logs what is missing
+// and exits instead of starting jobs that would fail against it.
+if (!await TalentSphereAPI.Data.DatabaseSchemaGuard.IsReadyAsync(app.Services, app.Logger, app.Lifetime.ApplicationStopping))
+{
+    Environment.ExitCode = 1;
+    return;
+}
+
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
@@ -773,3 +782,130 @@ app.MapHub<NotificationHub>("/notificationHub");
 app.MapHub<ChatHub>("/chatHub");
 
 app.Run();
+
+
+namespace TalentSphereAPI.Data
+{
+    /// <summary>
+    /// Startup check that the database matches this backend build: every EF migration applied and every table and
+    /// column of the model present (exact letter case where the server is case-sensitive, as on Linux).
+    /// Retries a few times with a growing delay while MySQL is unreachable; reports problems and returns false
+    /// otherwise. Never changes the database.
+    /// </summary>
+    internal static class DatabaseSchemaGuard
+    {
+        private const int MaxAttempts = 6;          // waits 2, 4, 8, 16, 32 s between attempts (about 1 minute)
+        private const int MaxListed = 400;    // a startup failure lists everything the operator must fix
+
+        public static async Task<bool> IsReadyAsync(IServiceProvider services, ILogger logger, CancellationToken ct)
+        {
+            for (var attempt = 1; ; attempt++)
+            {
+                try
+                {
+                    using var scope = services.CreateScope();
+                    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+                    var (problems, applied, tables, unknown) = await InspectAsync(db, ct);
+
+                    foreach (var id in unknown)
+                        logger.LogWarning("Database lists migration {MigrationId}, which this build does not contain (ignored).", id);
+
+                    if (problems.Count == 0)
+                    {
+                        logger.LogInformation("Database schema check passed: {Applied} of this build's migrations applied, {Tables} tables verified.", applied, tables);
+                        return true;
+                    }
+
+                    logger.LogCritical(
+                        "Database schema does not match this backend build: {Count} problem(s) ({Pending} pending migrations). The API and background jobs were NOT started.{NewLine}{Problems}{NewLine}" +
+                        "Apply the database update (database/KINI_Production_Database_Update.sql, see database/PRODUCTION_DEPLOYMENT.md), then start the backend again.",
+                        problems.Count, problems.Count(p => p.StartsWith("Pending migration ", StringComparison.Ordinal)), Environment.NewLine,
+                        string.Join(Environment.NewLine, problems.Take(MaxListed).Select(p => "  - " + p)) +
+                            (problems.Count > MaxListed ? $"{Environment.NewLine}  ... and {problems.Count - MaxListed} more" : string.Empty),
+                        Environment.NewLine);
+                    return false;
+                }
+                catch (OperationCanceledException) when (ct.IsCancellationRequested)
+                {
+                    return false;
+                }
+                catch (Exception ex) when (TalentSphereAPI.Services.BackgroundJobErrors.IsTransient(ex) && attempt < MaxAttempts)
+                {
+                    var delay = TimeSpan.FromSeconds(Math.Pow(2, attempt));
+                    logger.LogWarning("Database not reachable (attempt {Attempt} of {Max}): {DbError}. Retrying in {Delay} s.",
+                        attempt, MaxAttempts, TalentSphereAPI.Services.BackgroundJobErrors.Describe(ex), delay.TotalSeconds);
+                    if (!await TalentSphereAPI.Services.BackgroundJobErrors.DelayAsync(delay, ct)) return false;
+                }
+                catch (Exception ex)
+                {
+                    logger.LogCritical(ex, "Database check failed ({DbError}). The API and background jobs were NOT started. " +
+                        "Check the connection settings (ConnectionStrings__DefaultConnection) and that MySQL is running.",
+                        TalentSphereAPI.Services.BackgroundJobErrors.Describe(ex));
+                    return false;
+                }
+            }
+        }
+
+        private static async Task<(List<string> Problems, int Applied, int Tables, List<string> Unknown)> InspectAsync(ApplicationDbContext db, CancellationToken ct)
+        {
+            var problems = new List<string>();
+            var known = db.Database.GetMigrations().ToList();
+            var applied = (await db.Database.GetAppliedMigrationsAsync(ct)).ToList();
+            var appliedSet = applied.ToHashSet(StringComparer.Ordinal);
+            // Pending migrations go last, so missing tables and columns (what queries actually fail on) are listed first.
+            var pending = known.Where(m => !appliedSet.Contains(m)).Select(m => "Pending migration " + m).ToList();
+            var unknown = applied.Where(m => !known.Contains(m, StringComparer.Ordinal)).ToList();
+
+            // Current tables and columns of the connected database.
+            var columns = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+            var caseSensitive = true;
+            var connection = db.Database.GetDbConnection();
+            await db.Database.OpenConnectionAsync(ct);
+            try
+            {
+                await using (var cmd = connection.CreateCommand())
+                {
+                    cmd.CommandText = "SELECT @@lower_case_table_names";
+                    caseSensitive = Convert.ToInt32(await cmd.ExecuteScalarAsync(ct)) == 0;
+                }
+                await using (var cmd = connection.CreateCommand())
+                {
+                    cmd.CommandText = "SELECT TABLE_NAME, COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE()";
+                    await using var reader = await cmd.ExecuteReaderAsync(ct);
+                    while (await reader.ReadAsync(ct))
+                    {
+                        var table = reader.GetString(0);
+                        if (!caseSensitive) table = table.ToLowerInvariant();
+                        if (!columns.TryGetValue(table, out var set))
+                            columns[table] = set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                        set.Add(reader.GetString(1));
+                    }
+                }
+            }
+            finally
+            {
+                await db.Database.CloseConnectionAsync();
+            }
+
+            var tables = 0;
+            foreach (var table in db.Model.GetRelationalModel().Tables)
+            {
+                tables++;
+                var key = caseSensitive ? table.Name : table.Name.ToLowerInvariant();
+                if (!columns.TryGetValue(key, out var present))
+                {
+                    var other = caseSensitive ? columns.Keys.FirstOrDefault(k => string.Equals(k, table.Name, StringComparison.OrdinalIgnoreCase)) : null;
+                    problems.Add(other != null
+                        ? $"Missing table {table.Name} (a table named {other} exists: letter case differs)"
+                        : $"Missing table {table.Name}");
+                    continue;
+                }
+                problems.AddRange(table.Columns.Where(c => !present.Contains(c.Name)).Select(c => $"Missing column {table.Name}.{c.Name}"));
+            }
+            // Order: missing columns of existing tables, then missing tables, then pending migrations.
+            problems = problems.OrderBy(p => p.StartsWith("Missing column ", StringComparison.Ordinal) ? 0 : 1).ToList();
+            problems.AddRange(pending);
+            return (problems, applied.Count - unknown.Count, tables, unknown);
+        }
+    }
+}

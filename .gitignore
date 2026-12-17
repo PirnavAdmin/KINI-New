@@ -2,8 +2,6 @@
 
 
 # Database dumps
-Dump*.sql
-talentspheredb*.sql
 
 # Dependencies
 node_modules/
@@ -16,8 +14,7 @@ obj/
 .vs/
 
 # Sensitive configuration
-appsettings.Development.json
-appsettings.Production.json
+
 
 # Development files
 .claude/

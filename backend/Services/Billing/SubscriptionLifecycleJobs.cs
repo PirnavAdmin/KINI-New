@@ -248,7 +248,10 @@ namespace TalentSphereAPI.Services.Billing
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
-            await Task.Delay(TimeSpan.FromSeconds(30), stoppingToken);
+            // Let the application finish starting first; a shutdown during this wait is not an error.
+            if (!await BackgroundJobErrors.DelayAsync(TimeSpan.FromSeconds(30), stoppingToken)) return;
+            var interval = TimeSpan.FromMinutes(Math.Max(5, _options.ExpiryJobIntervalMinutes));
+            var transientFailures = 0;
             while (!stoppingToken.IsCancellationRequested)
             {
                 try
@@ -258,12 +261,27 @@ namespace TalentSphereAPI.Services.Billing
                     if (result.MovedToGrace + result.Expired + result.RemindersSent > 0)
                         _logger.LogInformation("Subscription expiry run: {Grace} to grace, {Expired} expired, {Reminders} reminders",
                             result.MovedToGrace, result.Expired, result.RemindersSent);
+                    transientFailures = 0;
                 }
-                catch (Exception ex) when (ex is not OperationCanceledException)
+                catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
                 {
-                    _logger.LogError(ex, "Subscription expiry run failed");
+                    break;
                 }
-                await Task.Delay(TimeSpan.FromMinutes(Math.Max(5, _options.ExpiryJobIntervalMinutes)), stoppingToken);
+                catch (Exception ex) when (BackgroundJobErrors.IsSchemaError(ex))
+                {
+                    _logger.LogCritical(ex, "{Job} stopped: the database schema does not match this backend build ({DbError}). " +
+                        "Apply the pending database update, then restart the backend.",
+                        nameof(SubscriptionExpiryBackgroundService), BackgroundJobErrors.Describe(ex));
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    // Retrying never sends a reminder twice: each one is recorded first in SubscriptionNotifications.
+                    transientFailures = BackgroundJobErrors.IsTransient(ex) ? transientFailures + 1 : 0;
+                    _logger.LogError(ex, "Subscription expiry run failed ({DbError}); transient failures in a row: {Failures}. It will retry.",
+                        BackgroundJobErrors.Describe(ex), transientFailures);
+                }
+                if (!await BackgroundJobErrors.DelayAsync(BackgroundJobErrors.NextDelay(interval, transientFailures), stoppingToken)) break;
             }
         }
     }

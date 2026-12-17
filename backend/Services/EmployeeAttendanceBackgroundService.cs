@@ -7,37 +7,62 @@ namespace TalentSphereAPI.Services
     public class EmployeeAttendanceBackgroundService : BackgroundService
     {
         private readonly IServiceScopeFactory _scopeFactory;
+        private readonly ILogger<EmployeeAttendanceBackgroundService> _logger;
 
         // 6:15 PM
         private static readonly TimeSpan LateCheckoutTime =
             new TimeSpan(18, 15, 0);
 
+        // Check every minute
+        private static readonly TimeSpan Interval = TimeSpan.FromMinutes(1);
+
         public EmployeeAttendanceBackgroundService(
-            IServiceScopeFactory scopeFactory)
+            IServiceScopeFactory scopeFactory,
+            ILogger<EmployeeAttendanceBackgroundService> logger)
         {
             _scopeFactory = scopeFactory;
+            _logger = logger;
         }
 
         protected override async Task ExecuteAsync(
             CancellationToken stoppingToken)
         {
+            var transientFailures = 0;
+
             while (!stoppingToken.IsCancellationRequested)
             {
                 try
                 {
                     await ProcessLateCheckoutsAsync(
                         stoppingToken);
+                    transientFailures = 0;
+                }
+                catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+                {
+                    break;
+                }
+                catch (Exception ex) when (BackgroundJobErrors.IsSchemaError(ex))
+                {
+                    _logger.LogCritical(ex,
+                        "{Job} stopped: the database schema does not match this backend build ({DbError}). " +
+                        "Apply the pending database update, then restart the backend.",
+                        nameof(EmployeeAttendanceBackgroundService), BackgroundJobErrors.Describe(ex));
+                    return;
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine(
-                        $"Employee attendance background service error: {ex.Message}");
+                    // Re-running is safe: records already flagged as late checkout are skipped.
+                    transientFailures = BackgroundJobErrors.IsTransient(ex) ? transientFailures + 1 : 0;
+                    _logger.LogError(ex,
+                        "{Job} run failed ({DbError}); transient failures in a row: {Failures}. It will retry.",
+                        nameof(EmployeeAttendanceBackgroundService), BackgroundJobErrors.Describe(ex), transientFailures);
                 }
 
-                // Check every minute
-                await Task.Delay(
-                    TimeSpan.FromMinutes(1),
-                    stoppingToken);
+                if (!await BackgroundJobErrors.DelayAsync(
+                        BackgroundJobErrors.NextDelay(Interval, transientFailures), stoppingToken))
+                {
+                    break;
+                }
             }
         }
 
