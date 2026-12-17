@@ -1,0 +1,102 @@
+{
+  "database": "talentspheredb9",
+  "table": "permissions",
+  "createTable": "CREATE TABLE `permissions` (\n  `PermissionId` int NOT NULL AUTO_INCREMENT,\n  `Module` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `IsActive` tinyint(1) NOT NULL,\n  PRIMARY KEY (`PermissionId`)\n) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+  "rows": [
+    {
+      "PermissionId": 1,
+      "Module": "Dashboard",
+      "IsActive": 1
+    },
+    {
+      "PermissionId": 2,
+      "Module": "Employees",
+      "IsActive": 1
+    },
+    {
+      "PermissionId": 3,
+      "Module": "Courses",
+      "IsActive": 1
+    },
+    {
+      "PermissionId": 4,
+      "Module": "Batches",
+      "IsActive": 1
+    },
+    {
+      "PermissionId": 5,
+      "Module": "Attendance",
+      "IsActive": 1
+    },
+    {
+      "PermissionId": 6,
+      "Module": "Assessments",
+      "IsActive": 1
+    },
+    {
+      "PermissionId": 7,
+      "Module": "Reports",
+      "IsActive": 1
+    },
+    {
+      "PermissionId": 8,
+      "Module": "LiveClass",
+      "IsActive": 1
+    },
+    {
+      "PermissionId": 9,
+      "Module": "EmployeeProfile",
+      "IsActive": 1
+    },
+    {
+      "PermissionId": 10,
+      "Module": "Students",
+      "IsActive": 1
+    },
+    {
+      "PermissionId": 11,
+      "Module": "Leave Management",
+      "IsActive": 1
+    },
+    {
+      "PermissionId": 12,
+      "Module": "Performance",
+      "IsActive": 1
+    },
+    {
+      "PermissionId": 13,
+      "Module": "Resources",
+      "IsActive": 1
+    },
+    {
+      "PermissionId": 14,
+      "Module": "Announcements",
+      "IsActive": 1
+    },
+    {
+      "PermissionId": 15,
+      "Module": "Settings",
+      "IsActive": 1
+    },
+    {
+      "PermissionId": 17,
+      "Module": "Calendar",
+      "IsActive": 1
+    },
+    {
+      "PermissionId": 18,
+      "Module": "OrganizationPaymentSettings",
+      "IsActive": 1
+    },
+    {
+      "PermissionId": 19,
+      "Module": "Payment Verification",
+      "IsActive": 1
+    },
+    {
+      "PermissionId": 20,
+      "Module": "Enrollment Approval",
+      "IsActive": 1
+    }
+  ]
+}

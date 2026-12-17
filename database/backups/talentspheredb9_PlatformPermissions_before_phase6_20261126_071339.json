@@ -1,0 +1,226 @@
+[
+ {
+  "PermissionId": 1,
+  "Code": "organizations.view",
+  "Module": "organizations",
+  "Action": "view",
+  "Description": null
+ },
+ {
+  "PermissionId": 2,
+  "Code": "organizations.create",
+  "Module": "organizations",
+  "Action": "create",
+  "Description": null
+ },
+ {
+  "PermissionId": 3,
+  "Code": "organizations.edit",
+  "Module": "organizations",
+  "Action": "edit",
+  "Description": null
+ },
+ {
+  "PermissionId": 4,
+  "Code": "organizations.approve",
+  "Module": "organizations",
+  "Action": "approve",
+  "Description": null
+ },
+ {
+  "PermissionId": 5,
+  "Code": "organizations.reject",
+  "Module": "organizations",
+  "Action": "reject",
+  "Description": null
+ },
+ {
+  "PermissionId": 6,
+  "Code": "organizations.suspend",
+  "Module": "organizations",
+  "Action": "suspend",
+  "Description": null
+ },
+ {
+  "PermissionId": 7,
+  "Code": "organizations.activate",
+  "Module": "organizations",
+  "Action": "activate",
+  "Description": null
+ },
+ {
+  "PermissionId": 8,
+  "Code": "organizations.archive",
+  "Module": "organizations",
+  "Action": "archive",
+  "Description": null
+ },
+ {
+  "PermissionId": 9,
+  "Code": "organizations.export",
+  "Module": "organizations",
+  "Action": "export",
+  "Description": null
+ },
+ {
+  "PermissionId": 10,
+  "Code": "subscriptions.view",
+  "Module": "subscriptions",
+  "Action": "view",
+  "Description": null
+ },
+ {
+  "PermissionId": 11,
+  "Code": "subscriptions.manage",
+  "Module": "subscriptions",
+  "Action": "manage",
+  "Description": null
+ },
+ {
+  "PermissionId": 12,
+  "Code": "plans.view",
+  "Module": "plans",
+  "Action": "view",
+  "Description": null
+ },
+ {
+  "PermissionId": 13,
+  "Code": "plans.manage",
+  "Module": "plans",
+  "Action": "manage",
+  "Description": null
+ },
+ {
+  "PermissionId": 14,
+  "Code": "payments.view",
+  "Module": "payments",
+  "Action": "view",
+  "Description": null
+ },
+ {
+  "PermissionId": 15,
+  "Code": "payments.verify",
+  "Module": "payments",
+  "Action": "verify",
+  "Description": null
+ },
+ {
+  "PermissionId": 16,
+  "Code": "payments.reject",
+  "Module": "payments",
+  "Action": "reject",
+  "Description": null
+ },
+ {
+  "PermissionId": 17,
+  "Code": "invoices.view",
+  "Module": "invoices",
+  "Action": "view",
+  "Description": null
+ },
+ {
+  "PermissionId": 18,
+  "Code": "invoices.export",
+  "Module": "invoices",
+  "Action": "export",
+  "Description": null
+ },
+ {
+  "PermissionId": 19,
+  "Code": "invoices.email",
+  "Module": "invoices",
+  "Action": "email",
+  "Description": null
+ },
+ {
+  "PermissionId": 20,
+  "Code": "revenue.view",
+  "Module": "revenue",
+  "Action": "view",
+  "Description": null
+ },
+ {
+  "PermissionId": 21,
+  "Code": "revenue.export",
+  "Module": "revenue",
+  "Action": "export",
+  "Description": null
+ },
+ {
+  "PermissionId": 22,
+  "Code": "features.view",
+  "Module": "features",
+  "Action": "view",
+  "Description": null
+ },
+ {
+  "PermissionId": 23,
+  "Code": "features.manage",
+  "Module": "features",
+  "Action": "manage",
+  "Description": null
+ },
+ {
+  "PermissionId": 24,
+  "Code": "roles.view",
+  "Module": "roles",
+  "Action": "view",
+  "Description": null
+ },
+ {
+  "PermissionId": 25,
+  "Code": "roles.manage",
+  "Module": "roles",
+  "Action": "manage",
+  "Description": null
+ },
+ {
+  "PermissionId": 26,
+  "Code": "platform-users.view",
+  "Module": "platform-users",
+  "Action": "view",
+  "Description": null
+ },
+ {
+  "PermissionId": 27,
+  "Code": "platform-users.manage",
+  "Module": "platform-users",
+  "Action": "manage",
+  "Description": null
+ },
+ {
+  "PermissionId": 28,
+  "Code": "audit.view",
+  "Module": "audit",
+  "Action": "view",
+  "Description": null
+ },
+ {
+  "PermissionId": 29,
+  "Code": "audit.export",
+  "Module": "audit",
+  "Action": "export",
+  "Description": null
+ },
+ {
+  "PermissionId": 30,
+  "Code": "settings.view",
+  "Module": "settings",
+  "Action": "view",
+  "Description": null
+ },
+ {
+  "PermissionId": 31,
+  "Code": "settings.manage",
+  "Module": "settings",
+  "Action": "manage",
+  "Description": null
+ },
+ {
+  "PermissionId": 32,
+  "Code": "dashboard.view",
+  "Module": "dashboard",
+  "Action": "view",
+  "Description": null
+ }
+]

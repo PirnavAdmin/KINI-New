@@ -1,0 +1,648 @@
+{
+ "table": "PlanFeatures",
+ "createTable": "CREATE TABLE `planfeatures` (\n  `PlanFeatureId` int NOT NULL AUTO_INCREMENT,\n  `PlanId` int NOT NULL,\n  `FeatureId` int NOT NULL,\n  `CreatedAt` datetime(6) NOT NULL,\n  PRIMARY KEY (`PlanFeatureId`),\n  UNIQUE KEY `IX_PlanFeatures_PlanId_FeatureId` (`PlanId`,`FeatureId`),\n  KEY `IX_PlanFeatures_FeatureId` (`FeatureId`),\n  CONSTRAINT `FK_PlanFeatures_PlatformFeatures_FeatureId` FOREIGN KEY (`FeatureId`) REFERENCES `platformfeatures` (`FeatureId`) ON DELETE RESTRICT,\n  CONSTRAINT `FK_PlanFeatures_SubscriptionPlans_PlanId` FOREIGN KEY (`PlanId`) REFERENCES `subscriptionplans` (`PlanId`) ON DELETE CASCADE\n) ENGINE=InnoDB AUTO_INCREMENT=158 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+ "rows": [
+  {
+   "PlanFeatureId": 1,
+   "PlanId": 1,
+   "FeatureId": 11,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 2,
+   "PlanId": 1,
+   "FeatureId": 4,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 3,
+   "PlanId": 1,
+   "FeatureId": 13,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 4,
+   "PlanId": 1,
+   "FeatureId": 5,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 5,
+   "PlanId": 1,
+   "FeatureId": 8,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 6,
+   "PlanId": 1,
+   "FeatureId": 3,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 7,
+   "PlanId": 1,
+   "FeatureId": 6,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 8,
+   "PlanId": 1,
+   "FeatureId": 15,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 9,
+   "PlanId": 1,
+   "FeatureId": 2,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 10,
+   "PlanId": 1,
+   "FeatureId": 12,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 11,
+   "PlanId": 1,
+   "FeatureId": 7,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 12,
+   "PlanId": 1,
+   "FeatureId": 10,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 13,
+   "PlanId": 1,
+   "FeatureId": 1,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 14,
+   "PlanId": 1,
+   "FeatureId": 14,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 15,
+   "PlanId": 1,
+   "FeatureId": 9,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 16,
+   "PlanId": 1,
+   "FeatureId": 17,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 17,
+   "PlanId": 1,
+   "FeatureId": 16,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 18,
+   "PlanId": 1,
+   "FeatureId": 18,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 19,
+   "PlanId": 1,
+   "FeatureId": 20,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 20,
+   "PlanId": 1,
+   "FeatureId": 21,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 21,
+   "PlanId": 1,
+   "FeatureId": 19,
+   "CreatedAt": "2026-11-25 18:21:51.463096"
+  },
+  {
+   "PlanFeatureId": 32,
+   "PlanId": 2,
+   "FeatureId": 11,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 33,
+   "PlanId": 2,
+   "FeatureId": 4,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 34,
+   "PlanId": 2,
+   "FeatureId": 13,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 35,
+   "PlanId": 2,
+   "FeatureId": 5,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 36,
+   "PlanId": 2,
+   "FeatureId": 8,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 37,
+   "PlanId": 2,
+   "FeatureId": 3,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 38,
+   "PlanId": 2,
+   "FeatureId": 6,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 39,
+   "PlanId": 2,
+   "FeatureId": 15,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 40,
+   "PlanId": 2,
+   "FeatureId": 2,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 41,
+   "PlanId": 2,
+   "FeatureId": 12,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 42,
+   "PlanId": 2,
+   "FeatureId": 7,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 43,
+   "PlanId": 2,
+   "FeatureId": 10,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 44,
+   "PlanId": 2,
+   "FeatureId": 1,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 45,
+   "PlanId": 2,
+   "FeatureId": 14,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 46,
+   "PlanId": 2,
+   "FeatureId": 9,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 47,
+   "PlanId": 2,
+   "FeatureId": 17,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 48,
+   "PlanId": 2,
+   "FeatureId": 23,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 49,
+   "PlanId": 2,
+   "FeatureId": 16,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 50,
+   "PlanId": 2,
+   "FeatureId": 24,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 51,
+   "PlanId": 2,
+   "FeatureId": 18,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 52,
+   "PlanId": 2,
+   "FeatureId": 20,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 53,
+   "PlanId": 2,
+   "FeatureId": 21,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 54,
+   "PlanId": 2,
+   "FeatureId": 25,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 55,
+   "PlanId": 2,
+   "FeatureId": 19,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 56,
+   "PlanId": 2,
+   "FeatureId": 22,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 57,
+   "PlanId": 2,
+   "FeatureId": 43,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 58,
+   "PlanId": 2,
+   "FeatureId": 45,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 59,
+   "PlanId": 2,
+   "FeatureId": 42,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 60,
+   "PlanId": 2,
+   "FeatureId": 34,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 61,
+   "PlanId": 2,
+   "FeatureId": 35,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 62,
+   "PlanId": 2,
+   "FeatureId": 28,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 63,
+   "PlanId": 2,
+   "FeatureId": 26,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 64,
+   "PlanId": 2,
+   "FeatureId": 36,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 65,
+   "PlanId": 2,
+   "FeatureId": 30,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 66,
+   "PlanId": 2,
+   "FeatureId": 29,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 67,
+   "PlanId": 2,
+   "FeatureId": 27,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 68,
+   "PlanId": 2,
+   "FeatureId": 31,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 69,
+   "PlanId": 2,
+   "FeatureId": 32,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 70,
+   "PlanId": 2,
+   "FeatureId": 33,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 71,
+   "PlanId": 2,
+   "FeatureId": 38,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 72,
+   "PlanId": 2,
+   "FeatureId": 37,
+   "CreatedAt": "2026-11-25 18:21:51.491684"
+  },
+  {
+   "PlanFeatureId": 95,
+   "PlanId": 3,
+   "FeatureId": 11,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 96,
+   "PlanId": 3,
+   "FeatureId": 4,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 97,
+   "PlanId": 3,
+   "FeatureId": 13,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 98,
+   "PlanId": 3,
+   "FeatureId": 5,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 99,
+   "PlanId": 3,
+   "FeatureId": 8,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 100,
+   "PlanId": 3,
+   "FeatureId": 3,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 101,
+   "PlanId": 3,
+   "FeatureId": 6,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 102,
+   "PlanId": 3,
+   "FeatureId": 15,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 103,
+   "PlanId": 3,
+   "FeatureId": 2,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 104,
+   "PlanId": 3,
+   "FeatureId": 12,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 105,
+   "PlanId": 3,
+   "FeatureId": 7,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 106,
+   "PlanId": 3,
+   "FeatureId": 10,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 107,
+   "PlanId": 3,
+   "FeatureId": 1,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 108,
+   "PlanId": 3,
+   "FeatureId": 14,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 109,
+   "PlanId": 3,
+   "FeatureId": 9,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 110,
+   "PlanId": 3,
+   "FeatureId": 17,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 111,
+   "PlanId": 3,
+   "FeatureId": 23,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 112,
+   "PlanId": 3,
+   "FeatureId": 16,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 113,
+   "PlanId": 3,
+   "FeatureId": 24,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 114,
+   "PlanId": 3,
+   "FeatureId": 18,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 115,
+   "PlanId": 3,
+   "FeatureId": 20,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 116,
+   "PlanId": 3,
+   "FeatureId": 21,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 117,
+   "PlanId": 3,
+   "FeatureId": 25,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 118,
+   "PlanId": 3,
+   "FeatureId": 19,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 119,
+   "PlanId": 3,
+   "FeatureId": 22,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 120,
+   "PlanId": 3,
+   "FeatureId": 43,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 121,
+   "PlanId": 3,
+   "FeatureId": 39,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 122,
+   "PlanId": 3,
+   "FeatureId": 41,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 123,
+   "PlanId": 3,
+   "FeatureId": 40,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 124,
+   "PlanId": 3,
+   "FeatureId": 44,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 125,
+   "PlanId": 3,
+   "FeatureId": 45,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 126,
+   "PlanId": 3,
+   "FeatureId": 42,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 127,
+   "PlanId": 3,
+   "FeatureId": 34,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 128,
+   "PlanId": 3,
+   "FeatureId": 35,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 129,
+   "PlanId": 3,
+   "FeatureId": 28,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 130,
+   "PlanId": 3,
+   "FeatureId": 26,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 131,
+   "PlanId": 3,
+   "FeatureId": 36,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 132,
+   "PlanId": 3,
+   "FeatureId": 30,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 133,
+   "PlanId": 3,
+   "FeatureId": 29,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 134,
+   "PlanId": 3,
+   "FeatureId": 27,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 135,
+   "PlanId": 3,
+   "FeatureId": 31,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 136,
+   "PlanId": 3,
+   "FeatureId": 32,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 137,
+   "PlanId": 3,
+   "FeatureId": 33,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 138,
+   "PlanId": 3,
+   "FeatureId": 38,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  },
+  {
+   "PlanFeatureId": 139,
+   "PlanId": 3,
+   "FeatureId": 37,
+   "CreatedAt": "2026-11-25 18:21:51.504474"
+  }
+ ]
+}

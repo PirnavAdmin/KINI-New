@@ -1,0 +1,107 @@
+{
+  "database": "talentspheredb9",
+  "table": "assessmentquestions",
+  "createTable": "CREATE TABLE `assessmentquestions` (\n  `QuestionId` int NOT NULL AUTO_INCREMENT,\n  `AssessmentId` int NOT NULL,\n  `QuestionText` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `QuestionType` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `Marks` int NOT NULL,\n  `Difficulty` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `CorrectAnswer` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci,\n  `OrderNo` int NOT NULL,\n  PRIMARY KEY (`QuestionId`),\n  KEY `IX_AssessmentQuestions_AssessmentId` (`AssessmentId`),\n  CONSTRAINT `FK_AssessmentQuestions_Assessments_AssessmentId` FOREIGN KEY (`AssessmentId`) REFERENCES `assessments` (`AssessmentId`) ON DELETE CASCADE\n) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+  "rows": [
+    {
+      "QuestionId": 1,
+      "AssessmentId": 1,
+      "QuestionText": "Which syntax extension is commonly used to describe UI in React?",
+      "QuestionType": "MCQ",
+      "Marks": 5,
+      "Difficulty": "Easy",
+      "CorrectAnswer": "JSX",
+      "OrderNo": 2
+    },
+    {
+      "QuestionId": 2,
+      "AssessmentId": 1,
+      "QuestionText": "What is the purpose of the useEffect Hook?",
+      "QuestionType": "MCQ",
+      "Marks": 5,
+      "Difficulty": "Medium",
+      "CorrectAnswer": "To handle side effects in a component",
+      "OrderNo": 5
+    },
+    {
+      "QuestionId": 3,
+      "AssessmentId": 1,
+      "QuestionText": "Which React Hook is commonly used to manage state in a function component?",
+      "QuestionType": "MCQ",
+      "Marks": 5,
+      "Difficulty": "Medium",
+      "CorrectAnswer": "useState",
+      "OrderNo": 4
+    },
+    {
+      "QuestionId": 4,
+      "AssessmentId": 1,
+      "QuestionText": "What is React primarily used for?",
+      "QuestionType": "MCQ",
+      "Marks": 5,
+      "Difficulty": "Easy",
+      "CorrectAnswer": "Building user interfaces",
+      "OrderNo": 1
+    },
+    {
+      "QuestionId": 5,
+      "AssessmentId": 1,
+      "QuestionText": "Which React feature lets a component receive data from its parent?",
+      "QuestionType": "MCQ",
+      "Marks": 5,
+      "Difficulty": "Easy",
+      "CorrectAnswer": "Props",
+      "OrderNo": 3
+    },
+    {
+      "QuestionId": 6,
+      "AssessmentId": 2,
+      "QuestionText": "What is React primarily used for?",
+      "QuestionType": "MCQ",
+      "Marks": 5,
+      "Difficulty": "Easy",
+      "CorrectAnswer": "Building user interfaces",
+      "OrderNo": 1
+    },
+    {
+      "QuestionId": 7,
+      "AssessmentId": 2,
+      "QuestionText": "What is the purpose of the useEffect Hook?",
+      "QuestionType": "MCQ",
+      "Marks": 5,
+      "Difficulty": "Medium",
+      "CorrectAnswer": "To handle side effects in a component",
+      "OrderNo": 5
+    },
+    {
+      "QuestionId": 8,
+      "AssessmentId": 2,
+      "QuestionText": "Which React feature lets a component receive data from its parent?",
+      "QuestionType": "MCQ",
+      "Marks": 5,
+      "Difficulty": "Easy",
+      "CorrectAnswer": "Props",
+      "OrderNo": 3
+    },
+    {
+      "QuestionId": 9,
+      "AssessmentId": 2,
+      "QuestionText": "Which syntax extension is commonly used to describe UI in React?",
+      "QuestionType": "MCQ",
+      "Marks": 5,
+      "Difficulty": "Easy",
+      "CorrectAnswer": "JSX",
+      "OrderNo": 2
+    },
+    {
+      "QuestionId": 10,
+      "AssessmentId": 2,
+      "QuestionText": "Which React Hook is commonly used to manage state in a function component?",
+      "QuestionType": "MCQ",
+      "Marks": 5,
+      "Difficulty": "Medium",
+      "CorrectAnswer": "useState",
+      "OrderNo": 4
+    }
+  ]
+}

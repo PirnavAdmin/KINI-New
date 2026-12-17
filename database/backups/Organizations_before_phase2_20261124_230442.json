@@ -1,0 +1,15 @@
+[
+ {
+  "OrganizationId": 1,
+  "OrganizationName": "KINI",
+  "Email": "chinnilahari1225@gmail.com",
+  "Phone": "8938848847",
+  "Industry": "Education",
+  "Country": "India",
+  "Website": "https://kiniedx.com/",
+  "PasswordHash": "$2a$11$CLAvfCq8vV2vfiJqSO1bEeiZNX7UCR6yNCtm2j9ceK6QNxRnQO5QG",
+  "GoogleSubjectId": null,
+  "CreatedDate": "2026-11-02 05:41:02.760038",
+  "LogoUrl": "/uploads/organization-logos/1_663026e360f247729ca9cd960da03b64.jpg"
+ }
+]

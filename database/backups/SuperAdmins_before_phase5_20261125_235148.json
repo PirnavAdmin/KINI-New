@@ -1,0 +1,15 @@
+[
+ {
+  "SuperAdminId": 1,
+  "Email": "admin@talentsphere.com",
+  "PasswordHash": "<omitted>",
+  "IsActive": 1,
+  "FailedLoginCount": 0,
+  "LastLoginAt": "2026-11-25 03:17:13.983893",
+  "LockoutUntil": null,
+  "MfaEnabled": 1,
+  "MfaEnabledAt": "2026-11-24 17:06:26.069314",
+  "MfaLastUsedStep": 59852554,
+  "MfaSecretEncrypted": "<omitted>"
+ }
+]

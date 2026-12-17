@@ -1,0 +1,40 @@
+{
+  "database": "talentspheredb9",
+  "table": "get_in_touches",
+  "createTable": "CREATE TABLE `get_in_touches` (\n  `Id` int NOT NULL AUTO_INCREMENT,\n  `Name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `Email` varchar(254) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `MobileNumber` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `Subject` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `Message` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `CreatedDate` datetime(6) NOT NULL,\n  `OrganizationId` int DEFAULT NULL,\n  `Source` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,\n  PRIMARY KEY (`Id`),\n  KEY `IX_get_in_touches_CreatedDate` (`CreatedDate`),\n  KEY `IX_get_in_touches_OrganizationId_Source_CreatedDate` (`OrganizationId`,`Source`,`CreatedDate`)\n) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+  "rows": [
+    {
+      "Id": 1,
+      "Name": "nani",
+      "Email": "nani@gmail.com",
+      "MobileNumber": "6300044926",
+      "Subject": "Demo request: koders",
+      "Message": "Institute: koders\nType: Coaching centre\n\nhiii",
+      "CreatedDate": "2026-11-28T18:36:18.179446",
+      "OrganizationId": null,
+      "Source": "platform-demo"
+    },
+    {
+      "Id": 2,
+      "Name": "Contact Test Visitor",
+      "Email": "visitor.a@kini-test.test",
+      "MobileNumber": "",
+      "Subject": "API test (A)",
+      "Message": "Phone: +44 20 7946 0000\n\nAutomated test enquiry for Test Institute A.",
+      "CreatedDate": "2026-11-29T07:33:14.954224",
+      "OrganizationId": 3,
+      "Source": "institute-site"
+    },
+    {
+      "Id": 3,
+      "Name": "Browser Test Visitor",
+      "Email": "browser.visitor@kini-test.test",
+      "MobileNumber": "9000000003",
+      "Subject": "Browser test (A)",
+      "Message": "Sent from the public website form during automated testing.",
+      "CreatedDate": "2026-11-29T07:33:53.738208",
+      "OrganizationId": 3,
+      "Source": "institute-site"
+    }
+  ]
+}

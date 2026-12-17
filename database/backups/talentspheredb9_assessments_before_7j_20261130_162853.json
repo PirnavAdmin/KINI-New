@@ -1,0 +1,39 @@
+{
+  "database": "talentspheredb9",
+  "table": "assessments",
+  "createTable": "CREATE TABLE `assessments` (\n  `AssessmentId` int NOT NULL AUTO_INCREMENT,\n  `Title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `Description` varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,\n  `CourseId` int NOT NULL,\n  `BatchId` int NOT NULL,\n  `TotalMarks` int NOT NULL,\n  `PassingMarks` int NOT NULL,\n  `DurationMinutes` int NOT NULL,\n  `AssessmentType` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `StartDate` datetime(6) NOT NULL,\n  `EndDate` datetime(6) NOT NULL,\n  `Status` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `CreatedAt` datetime(6) NOT NULL,\n  `UpdatedAt` datetime(6) DEFAULT NULL,\n  PRIMARY KEY (`AssessmentId`),\n  KEY `IX_Assessments_BatchId` (`BatchId`),\n  KEY `IX_Assessments_CourseId` (`CourseId`),\n  CONSTRAINT `FK_Assessments_Batches_BatchId` FOREIGN KEY (`BatchId`) REFERENCES `batches` (`BatchId`) ON DELETE RESTRICT,\n  CONSTRAINT `FK_Assessments_Courses_CourseId` FOREIGN KEY (`CourseId`) REFERENCES `courses` (`CourseId`) ON DELETE RESTRICT\n) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+  "rows": [
+    {
+      "AssessmentId": 1,
+      "Title": "Test",
+      "Description": "",
+      "CourseId": 1,
+      "BatchId": 3,
+      "TotalMarks": 25,
+      "PassingMarks": 5,
+      "DurationMinutes": 36,
+      "AssessmentType": "MCQ",
+      "StartDate": "2026-11-11T07:00:00",
+      "EndDate": "2026-11-11T07:36:00",
+      "Status": "Published",
+      "CreatedAt": "2026-11-11T06:38:07.007219",
+      "UpdatedAt": "2026-11-11T06:38:17.563942"
+    },
+    {
+      "AssessmentId": 2,
+      "Title": "Test 2",
+      "Description": "",
+      "CourseId": 1,
+      "BatchId": 3,
+      "TotalMarks": 25,
+      "PassingMarks": 5,
+      "DurationMinutes": 1440,
+      "AssessmentType": "MCQ",
+      "StartDate": "2026-11-11T07:00:00",
+      "EndDate": "2026-11-12T07:00:00",
+      "Status": "Published",
+      "CreatedAt": "2026-11-11T06:50:45.653031",
+      "UpdatedAt": "2026-11-11T06:50:55.780012"
+    }
+  ]
+}

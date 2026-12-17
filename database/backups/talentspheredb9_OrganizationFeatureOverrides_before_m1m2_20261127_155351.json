@@ -1,0 +1,5 @@
+{
+ "table": "OrganizationFeatureOverrides",
+ "createTable": "CREATE TABLE `organizationfeatureoverrides` (\n  `OverrideId` int NOT NULL AUTO_INCREMENT,\n  `OrganizationId` int NOT NULL,\n  `FeatureId` int NOT NULL,\n  `Mode` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `ExpiresAt` datetime(6) DEFAULT NULL,\n  `Reason` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `CreatedBy` int DEFAULT NULL,\n  `CreatedAt` datetime(6) NOT NULL,\n  `UpdatedAt` datetime(6) NOT NULL,\n  PRIMARY KEY (`OverrideId`),\n  UNIQUE KEY `IX_OrganizationFeatureOverrides_OrganizationId_FeatureId` (`OrganizationId`,`FeatureId`),\n  KEY `IX_OrganizationFeatureOverrides_FeatureId` (`FeatureId`),\n  CONSTRAINT `FK_OrganizationFeatureOverrides_Organizations_OrganizationId` FOREIGN KEY (`OrganizationId`) REFERENCES `organizations` (`OrganizationId`) ON DELETE RESTRICT,\n  CONSTRAINT `FK_OrganizationFeatureOverrides_PlatformFeatures_FeatureId` FOREIGN KEY (`FeatureId`) REFERENCES `platformfeatures` (`FeatureId`) ON DELETE RESTRICT\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+ "rows": []
+}

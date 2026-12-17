@@ -1,0 +1,29 @@
+{
+  "database": "talentspheredb9",
+  "table": "SubscriptionPayments",
+  "lastMigration": "20261126013534_AddPlatformOperations",
+  "createTable": "CREATE TABLE `subscriptionpayments` (\n  `PaymentId` int NOT NULL AUTO_INCREMENT,\n  `OrderId` int NOT NULL,\n  `OrganizationId` int NOT NULL,\n  `Utr` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `Amount` decimal(18,2) NOT NULL,\n  `PaidOn` datetime(6) NOT NULL,\n  `ProofPath` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `ProofContentType` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `ProofSizeBytes` bigint NOT NULL,\n  `ProofSha256` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `Status` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `RejectionReason` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,\n  `VerifiedBy` int DEFAULT NULL,\n  `VerifiedAt` datetime(6) DEFAULT NULL,\n  `SubmittedAt` datetime(6) NOT NULL,\n  `ActiveUtrKey` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,\n  `VerifiedOrderKey` int DEFAULT NULL,\n  `UpdatedAt` datetime(6) NOT NULL,\n  `ConcurrencyStamp` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  PRIMARY KEY (`PaymentId`),\n  UNIQUE KEY `IX_SubscriptionPayments_ActiveUtrKey` (`ActiveUtrKey`),\n  UNIQUE KEY `IX_SubscriptionPayments_VerifiedOrderKey` (`VerifiedOrderKey`),\n  KEY `IX_SubscriptionPayments_OrderId` (`OrderId`),\n  KEY `IX_SubscriptionPayments_OrganizationId` (`OrganizationId`),\n  KEY `IX_SubscriptionPayments_Status_SubmittedAt` (`Status`,`SubmittedAt`),\n  KEY `IX_SubscriptionPayments_Utr` (`Utr`),\n  CONSTRAINT `FK_SubscriptionPayments_Organizations_OrganizationId` FOREIGN KEY (`OrganizationId`) REFERENCES `organizations` (`OrganizationId`) ON DELETE RESTRICT,\n  CONSTRAINT `FK_SubscriptionPayments_SubscriptionOrders_OrderId` FOREIGN KEY (`OrderId`) REFERENCES `subscriptionorders` (`OrderId`) ON DELETE RESTRICT\n) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+  "rows": [
+    {
+      "PaymentId": 1,
+      "OrderId": 2,
+      "OrganizationId": 3,
+      "Utr": "900000000001",
+      "Amount": "1999.00",
+      "PaidOn": "2026-11-26T00:00:00",
+      "ProofPath": "subscriptionpayments/3/ccbe5aeaf9d94059aa06c7d9975ff1b8.png",
+      "ProofContentType": "image/png",
+      "ProofSizeBytes": 6090,
+      "ProofSha256": "a614dc171f610ace45f9e5063dd3941879fbfc7f906f51ab6420a6ba689d60a4",
+      "Status": "Verified",
+      "RejectionReason": null,
+      "VerifiedBy": 4,
+      "VerifiedAt": "2026-11-26T12:10:20.857781",
+      "SubmittedAt": "2026-11-26T12:10:03.231129",
+      "ActiveUtrKey": "900000000001",
+      "VerifiedOrderKey": 2,
+      "UpdatedAt": "2026-11-26T12:10:20.857781",
+      "ConcurrencyStamp": "e9b672cf2d3a4e79bfc1d741005f9ce7"
+    }
+  ]
+}

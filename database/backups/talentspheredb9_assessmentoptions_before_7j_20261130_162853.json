@@ -1,0 +1,247 @@
+{
+  "database": "talentspheredb9",
+  "table": "assessmentoptions",
+  "createTable": "CREATE TABLE `assessmentoptions` (\n  `OptionId` int NOT NULL AUTO_INCREMENT,\n  `QuestionId` int NOT NULL,\n  `OptionText` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `IsCorrect` tinyint(1) NOT NULL,\n  PRIMARY KEY (`OptionId`),\n  KEY `IX_AssessmentOptions_QuestionId` (`QuestionId`),\n  CONSTRAINT `FK_AssessmentOptions_AssessmentQuestions_QuestionId` FOREIGN KEY (`QuestionId`) REFERENCES `assessmentquestions` (`QuestionId`) ON DELETE CASCADE\n) ENGINE=InnoDB AUTO_INCREMENT=41 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+  "rows": [
+    {
+      "OptionId": 1,
+      "QuestionId": 3,
+      "OptionText": "useEffect",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 2,
+      "QuestionId": 1,
+      "OptionText": "XML",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 3,
+      "QuestionId": 4,
+      "OptionText": "Building user interfaces",
+      "IsCorrect": 1
+    },
+    {
+      "OptionId": 4,
+      "QuestionId": 5,
+      "OptionText": "State",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 5,
+      "QuestionId": 2,
+      "OptionText": "To define CSS styles",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 6,
+      "QuestionId": 1,
+      "OptionText": "JSX",
+      "IsCorrect": 1
+    },
+    {
+      "OptionId": 7,
+      "QuestionId": 2,
+      "OptionText": "To handle side effects in a component",
+      "IsCorrect": 1
+    },
+    {
+      "OptionId": 8,
+      "QuestionId": 4,
+      "OptionText": "Managing relational databases",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 9,
+      "QuestionId": 3,
+      "OptionText": "useContext",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 10,
+      "QuestionId": 2,
+      "OptionText": "To create class constructors",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 11,
+      "QuestionId": 1,
+      "OptionText": "SQL",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 12,
+      "QuestionId": 4,
+      "OptionText": "Creating operating systems",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 13,
+      "QuestionId": 3,
+      "OptionText": "useState",
+      "IsCorrect": 1
+    },
+    {
+      "OptionId": 14,
+      "QuestionId": 5,
+      "OptionText": "Props",
+      "IsCorrect": 1
+    },
+    {
+      "OptionId": 15,
+      "QuestionId": 1,
+      "OptionText": "YAML",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 16,
+      "QuestionId": 2,
+      "OptionText": "To replace all props",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 17,
+      "QuestionId": 3,
+      "OptionText": "useMemo",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 18,
+      "QuestionId": 4,
+      "OptionText": "Compiling Java programs",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 19,
+      "QuestionId": 5,
+      "OptionText": "Effect",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 20,
+      "QuestionId": 5,
+      "OptionText": "Ref",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 21,
+      "QuestionId": 6,
+      "OptionText": "Building user interfaces",
+      "IsCorrect": 1
+    },
+    {
+      "OptionId": 22,
+      "QuestionId": 6,
+      "OptionText": "Managing relational databases",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 23,
+      "QuestionId": 6,
+      "OptionText": "Creating operating systems",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 24,
+      "QuestionId": 6,
+      "OptionText": "Compiling Java programs",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 25,
+      "QuestionId": 7,
+      "OptionText": "To define CSS styles",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 26,
+      "QuestionId": 7,
+      "OptionText": "To handle side effects in a component",
+      "IsCorrect": 1
+    },
+    {
+      "OptionId": 27,
+      "QuestionId": 7,
+      "OptionText": "To create class constructors",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 28,
+      "QuestionId": 7,
+      "OptionText": "To replace all props",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 29,
+      "QuestionId": 8,
+      "OptionText": "State",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 30,
+      "QuestionId": 8,
+      "OptionText": "Props",
+      "IsCorrect": 1
+    },
+    {
+      "OptionId": 31,
+      "QuestionId": 8,
+      "OptionText": "Effect",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 32,
+      "QuestionId": 8,
+      "OptionText": "Ref",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 33,
+      "QuestionId": 9,
+      "OptionText": "XML",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 34,
+      "QuestionId": 9,
+      "OptionText": "JSX",
+      "IsCorrect": 1
+    },
+    {
+      "OptionId": 35,
+      "QuestionId": 9,
+      "OptionText": "SQL",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 36,
+      "QuestionId": 9,
+      "OptionText": "YAML",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 37,
+      "QuestionId": 10,
+      "OptionText": "useEffect",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 38,
+      "QuestionId": 10,
+      "OptionText": "useContext",
+      "IsCorrect": 0
+    },
+    {
+      "OptionId": 39,
+      "QuestionId": 10,
+      "OptionText": "useState",
+      "IsCorrect": 1
+    },
+    {
+      "OptionId": 40,
+      "QuestionId": 10,
+      "OptionText": "useMemo",
+      "IsCorrect": 0
+    }
+  ]
+}

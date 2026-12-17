@@ -1,0 +1,6 @@
+{
+  "database": "talentspheredb9",
+  "table": "studentassessmentanswers",
+  "createTable": "CREATE TABLE `studentassessmentanswers` (\n  `AnswerId` int NOT NULL AUTO_INCREMENT,\n  `StudentAssessmentId` int NOT NULL,\n  `QuestionId` int NOT NULL,\n  `SelectedOptionId` int DEFAULT NULL,\n  `AnswerText` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci,\n  `IsCorrect` tinyint(1) NOT NULL,\n  `MarksAwarded` decimal(18,2) NOT NULL,\n  PRIMARY KEY (`AnswerId`),\n  KEY `IX_StudentAssessmentAnswers_QuestionId` (`QuestionId`),\n  KEY `IX_StudentAssessmentAnswers_StudentAssessmentId` (`StudentAssessmentId`),\n  CONSTRAINT `FK_StudentAssessmentAnswers_AssessmentQuestions_QuestionId` FOREIGN KEY (`QuestionId`) REFERENCES `assessmentquestions` (`QuestionId`) ON DELETE CASCADE,\n  CONSTRAINT `FK_StudentAssessmentAnswers_StudentAssessments_StudentAssessmen~` FOREIGN KEY (`StudentAssessmentId`) REFERENCES `studentassessments` (`StudentAssessmentId`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+  "rows": []
+}

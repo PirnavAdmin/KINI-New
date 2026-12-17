@@ -1,0 +1,200 @@
+{
+ "orgs": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14
+ ],
+ "with_platform_notifs": true,
+ "total": 1390,
+ "order": {
+  "assessment_attempt_events": 95,
+  "assessmentoptions": 508,
+  "studentassessmentanswers": 106,
+  "assessmentquestions": 132,
+  "studentassessments": 32,
+  "assessments": 28,
+  "coursepayments": 2,
+  "enrollmentapprovalhistory": 6,
+  "publicassistantmessages": 16,
+  "publicassistantsessions": 5,
+  "website_enquiry_activities": 23,
+  "website_enquiry_follow_ups": 1,
+  "get_in_touches": 9,
+  "courseenrollments": 7,
+  "notifications": 194,
+  "students": 3,
+  "batches": 2,
+  "branches": 1,
+  "courses": 2,
+  "employeepermissions": 3,
+  "employeeprofiles": 2,
+  "mentors": 2,
+  "employees": 5,
+  "organizationpaymentsettings": 2,
+  "organizationslugredirects": 1,
+  "organizationwebsites": 7,
+  "organizationyoupimerchants": 2,
+  "platformsupportattachments": 1,
+  "platformsupportmessages": 7,
+  "platformsupporttickethistory": 9,
+  "platformsupporttickets": 1,
+  "publicassistantfaqs": 1,
+  "publicassistantsettings": 1,
+  "subscriptioninvoices": 2,
+  "subscriptionpayments": 3,
+  "subscriptionorders": 13,
+  "subscriptionhistory": 21,
+  "subscriptionnotifications": 32,
+  "subscriptions": 12,
+  "student_login_events": 35,
+  "student_sessions": 34,
+  "users": 8,
+  "organizations": 13,
+  "platformannouncementreads": 1
+ },
+ "reasons": {
+  "assessment_attempt_events": {
+   "OrganizationId": 95
+  },
+  "batches": {
+   "OrganizationId": 2
+  },
+  "branches": {
+   "OrganizationId": 1
+  },
+  "courseenrollments": {
+   "OrganizationId": 7
+  },
+  "courses": {
+   "OrganizationId": 2
+  },
+  "employeeprofiles": {
+   "OrganizationId": 2
+  },
+  "employees": {
+   "OrganizationId": 5
+  },
+  "get_in_touches": {
+   "OrganizationId": 9
+  },
+  "mentors": {
+   "OrganizationId": 2
+  },
+  "notifications": {
+   "OrganizationId": 57,
+   "platform reference (no FK)": 137
+  },
+  "organizationpaymentsettings": {
+   "OrganizationId": 2
+  },
+  "organizations": {
+   "OrganizationId": 13
+  },
+  "organizationslugredirects": {
+   "OrganizationId": 1
+  },
+  "organizationwebsites": {
+   "OrganizationId": 7
+  },
+  "organizationyoupimerchants": {
+   "OrganizationId": 2
+  },
+  "platformsupporttickets": {
+   "OrganizationId": 1
+  },
+  "publicassistantfaqs": {
+   "OrganizationId": 1
+  },
+  "publicassistantmessages": {
+   "OrganizationId": 16
+  },
+  "publicassistantsessions": {
+   "OrganizationId": 5
+  },
+  "publicassistantsettings": {
+   "OrganizationId": 1
+  },
+  "student_login_events": {
+   "OrganizationId": 35
+  },
+  "student_sessions": {
+   "OrganizationId": 34
+  },
+  "students": {
+   "OrganizationId": 3
+  },
+  "subscriptionhistory": {
+   "OrganizationId": 21
+  },
+  "subscriptioninvoices": {
+   "OrganizationId": 2
+  },
+  "subscriptionorders": {
+   "OrganizationId": 13
+  },
+  "subscriptionpayments": {
+   "OrganizationId": 3
+  },
+  "subscriptions": {
+   "OrganizationId": 12
+  },
+  "users": {
+   "OrganizationId": 8
+  },
+  "website_enquiry_activities": {
+   "OrganizationId": 23
+  },
+  "website_enquiry_follow_ups": {
+   "OrganizationId": 1
+  },
+  "assessments": {
+   "FK BatchId->batches.BatchId (RESTRICT)": 28
+  },
+  "coursepayments": {
+   "FK EnrollmentId->courseenrollments.Id (RESTRICT)": 2
+  },
+  "enrollmentapprovalhistory": {
+   "FK EnrollmentId->courseenrollments.Id (RESTRICT)": 6
+  },
+  "employeepermissions": {
+   "FK EmployeeId->employees.EmployeeId (CASCADE)": 3
+  },
+  "platformsupportattachments": {
+   "FK TicketId->platformsupporttickets.TicketId (RESTRICT)": 1
+  },
+  "platformsupportmessages": {
+   "FK TicketId->platformsupporttickets.TicketId (RESTRICT)": 7
+  },
+  "platformsupporttickethistory": {
+   "FK TicketId->platformsupporttickets.TicketId (RESTRICT)": 9
+  },
+  "studentassessments": {
+   "FK StudentId->students.StudentId (CASCADE)": 32
+  },
+  "subscriptionnotifications": {
+   "FK SubscriptionId->subscriptions.SubscriptionId (RESTRICT)": 32
+  },
+  "assessmentquestions": {
+   "FK AssessmentId->assessments.AssessmentId (CASCADE)": 132
+  },
+  "studentassessmentanswers": {
+   "FK StudentAssessmentId->studentassessments.StudentAssessmentId (NO ACTION)": 106
+  },
+  "assessmentoptions": {
+   "FK QuestionId->assessmentquestions.QuestionId (CASCADE)": 508
+  },
+  "platformannouncementreads": {
+   "platform reference (no FK)": 1
+  }
+ }
+}

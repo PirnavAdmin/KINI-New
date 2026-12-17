@@ -1,0 +1,5 @@
+{
+ "table": "get_in_touches",
+ "createTable": "CREATE TABLE `get_in_touches` (\n  `Id` int NOT NULL AUTO_INCREMENT,\n  `Name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `Email` varchar(254) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `MobileNumber` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `Subject` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `Message` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `CreatedDate` datetime(6) NOT NULL,\n  PRIMARY KEY (`Id`),\n  KEY `IX_get_in_touches_CreatedDate` (`CreatedDate`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+ "rows": []
+}

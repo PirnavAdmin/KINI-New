@@ -1,0 +1,174 @@
+{
+  "database": "talentspheredb9",
+  "note": "Phase 6 browser-test accounts in the LOCAL dev DB. Remove after testing.",
+  "platformUsers": [
+    {
+      "email": "sa.test@kini-test.test",
+      "password": "Kt6-4exD87yoDssavy-E",
+      "role": "SUPER_ADMIN",
+      "superAdminId": 2,
+      "mfaSecret": "ZARA437QR2GQGRR3PLVEA3V7SZEQSHHA",
+      "usedSteps": [
+        59859095,
+        59862785,
+        59863815,
+        59867855,
+        59876228
+      ]
+    },
+    {
+      "email": "admin.test@kini-test.test",
+      "password": "Kt6-UQPt7Ha5AJLklDL1",
+      "role": "PLATFORM_ADMIN",
+      "superAdminId": 3,
+      "mfaSecret": "ORXLZH2P77GUYDBGSDVMBKSP63P2NT5I",
+      "usedSteps": [
+        59856493,
+        59862796,
+        59868584
+      ]
+    },
+    {
+      "email": "finance.test@kini-test.test",
+      "password": "Kt6-vHv74ifaqbGd7I8I",
+      "role": "PLATFORM_FINANCE",
+      "superAdminId": 4,
+      "mfaSecret": "2VBZXRQSWCKAMJOYGD7SUCEI7OUYOKAL",
+      "usedSteps": [
+        59856493,
+        59862796,
+        59868661
+      ]
+    },
+    {
+      "email": "support.test@kini-test.test",
+      "password": "Kt6-_nZTmEeGR9UxdnTS",
+      "role": "PLATFORM_SUPPORT",
+      "superAdminId": 5,
+      "mfaSecret": "E4N5MGKKDYVRIQ3U5FE4NCUUDKQ3TJK5",
+      "usedSteps": [
+        59856493,
+        59856521,
+        59862796
+      ]
+    },
+    {
+      "email": "auditor.test@kini-test.test",
+      "password": "Kt6-JtvjfFjPbMPdJlqi",
+      "role": "PLATFORM_AUDITOR",
+      "superAdminId": 6,
+      "mfaSecret": "WTTFHMEHD5E5CLMH7PGVPFKUODCCSVOL",
+      "usedSteps": [
+        59856493,
+        59862797
+      ]
+    }
+  ],
+  "createdRows": {
+    "superadmins": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "organizations": [
+      3,
+      4
+    ]
+  },
+  "organizationOwners": [
+    {
+      "organizationId": 3,
+      "email": "owner.a@kini-test.test",
+      "password": "Ko6-_gkN-Hz19HdFFfpU9a"
+    },
+    {
+      "organizationId": 4,
+      "email": "owner.b@kini-test.test",
+      "password": "Ko6-3h6ld9AvTg-vyzeU9a"
+    }
+  ],
+  "studentAccounts7i": [
+    {
+      "email": "7i.student.a1@kini-test.test",
+      "password": "T7i-pmfYZiz-ughQF7Fc",
+      "organizationId": 3,
+      "userId": 28
+    },
+    {
+      "email": "7i.student.a2@kini-test.test",
+      "password": "T7i-KAVe6cefJJ7uByBA",
+      "organizationId": 3,
+      "userId": 29
+    },
+    {
+      "email": "7i.student.b1@kini-test.test",
+      "password": "T7i-iU_rGcDvT0PJFm0C",
+      "organizationId": 4,
+      "userId": 30
+    }
+  ],
+  "testData7i": {
+    "3": {
+      "employeeId": 12,
+      "mentorId": 10,
+      "batchId": 11
+    },
+    "4": {
+      "employeeId": 13,
+      "mentorId": 11,
+      "batchId": 12
+    }
+  },
+  "staffAccounts7d": [
+    {
+      "email": "7d.staff.e1@kini-test.test",
+      "password": "T7d-1rT2dyaC4C9pRQSM",
+      "organizationId": 3,
+      "userId": 31,
+      "employeeId": 14,
+      "canEdit": true
+    },
+    {
+      "email": "7d.staff.e2@kini-test.test",
+      "password": "T7d-24EjmMNJUaXhymPT",
+      "organizationId": 3,
+      "userId": 32,
+      "employeeId": 15,
+      "canEdit": false
+    },
+    {
+      "email": "7d.staff.e3@kini-test.test",
+      "password": "T7d-qpjY8NuHDavdwmZZ",
+      "organizationId": 4,
+      "userId": 33,
+      "employeeId": 16,
+      "canEdit": true
+    }
+  ],
+  "enquiries7g": [
+    {
+      "enquiries": [
+        8,
+        9
+      ],
+      "applications": [
+        20,
+        21,
+        19
+      ],
+      "tag": "4ad01f"
+    },
+    {
+      "enquiries": [
+        6,
+        7
+      ],
+      "applications": [
+        16
+      ],
+      "tag": "7acd87 (aborted first run)"
+    }
+  ]
+}

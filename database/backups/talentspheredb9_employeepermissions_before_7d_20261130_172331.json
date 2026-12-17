@@ -1,0 +1,867 @@
+{
+  "database": "talentspheredb9",
+  "table": "employeepermissions",
+  "createTable": "CREATE TABLE `employeepermissions` (\n  `EmployeePermissionId` int NOT NULL AUTO_INCREMENT,\n  `EmployeeId` int NOT NULL,\n  `PermissionId` int NOT NULL,\n  `CanView` tinyint(1) NOT NULL,\n  `CanAdd` tinyint(1) NOT NULL,\n  `CanEdit` tinyint(1) NOT NULL,\n  `CanDelete` tinyint(1) NOT NULL,\n  `CanAccess` tinyint(1) NOT NULL,\n  PRIMARY KEY (`EmployeePermissionId`),\n  UNIQUE KEY `IX_EmployeePermissions_EmployeeId_PermissionId` (`EmployeeId`,`PermissionId`),\n  KEY `IX_EmployeePermissions_PermissionId` (`PermissionId`),\n  CONSTRAINT `FK_EmployeePermissions_Employees_EmployeeId` FOREIGN KEY (`EmployeeId`) REFERENCES `employees` (`EmployeeId`) ON DELETE CASCADE,\n  CONSTRAINT `FK_EmployeePermissions_Permissions_PermissionId` FOREIGN KEY (`PermissionId`) REFERENCES `permissions` (`PermissionId`) ON DELETE CASCADE\n) ENGINE=InnoDB AUTO_INCREMENT=87 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+  "rows": [
+    {
+      "EmployeePermissionId": 1,
+      "EmployeeId": 1,
+      "PermissionId": 1,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 2,
+      "EmployeeId": 1,
+      "PermissionId": 2,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 3,
+      "EmployeeId": 1,
+      "PermissionId": 3,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 4,
+      "EmployeeId": 1,
+      "PermissionId": 4,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 5,
+      "EmployeeId": 1,
+      "PermissionId": 5,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 6,
+      "EmployeeId": 1,
+      "PermissionId": 6,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 7,
+      "EmployeeId": 1,
+      "PermissionId": 7,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 8,
+      "EmployeeId": 1,
+      "PermissionId": 8,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 9,
+      "EmployeeId": 1,
+      "PermissionId": 9,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 10,
+      "EmployeeId": 1,
+      "PermissionId": 10,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 11,
+      "EmployeeId": 1,
+      "PermissionId": 11,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 12,
+      "EmployeeId": 1,
+      "PermissionId": 12,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 13,
+      "EmployeeId": 1,
+      "PermissionId": 13,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 14,
+      "EmployeeId": 1,
+      "PermissionId": 14,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 15,
+      "EmployeeId": 1,
+      "PermissionId": 15,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 16,
+      "EmployeeId": 1,
+      "PermissionId": 17,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 17,
+      "EmployeeId": 5,
+      "PermissionId": 1,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 18,
+      "EmployeeId": 5,
+      "PermissionId": 2,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 19,
+      "EmployeeId": 5,
+      "PermissionId": 3,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 20,
+      "EmployeeId": 5,
+      "PermissionId": 4,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 21,
+      "EmployeeId": 5,
+      "PermissionId": 5,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 22,
+      "EmployeeId": 5,
+      "PermissionId": 6,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 23,
+      "EmployeeId": 5,
+      "PermissionId": 7,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 24,
+      "EmployeeId": 5,
+      "PermissionId": 8,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 25,
+      "EmployeeId": 5,
+      "PermissionId": 9,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 26,
+      "EmployeeId": 5,
+      "PermissionId": 10,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 27,
+      "EmployeeId": 5,
+      "PermissionId": 11,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 28,
+      "EmployeeId": 5,
+      "PermissionId": 12,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 29,
+      "EmployeeId": 5,
+      "PermissionId": 13,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 30,
+      "EmployeeId": 5,
+      "PermissionId": 14,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 31,
+      "EmployeeId": 5,
+      "PermissionId": 15,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 32,
+      "EmployeeId": 5,
+      "PermissionId": 17,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 33,
+      "EmployeeId": 5,
+      "PermissionId": 18,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 34,
+      "EmployeeId": 7,
+      "PermissionId": 1,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 35,
+      "EmployeeId": 7,
+      "PermissionId": 2,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 36,
+      "EmployeeId": 7,
+      "PermissionId": 3,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 37,
+      "EmployeeId": 7,
+      "PermissionId": 4,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 38,
+      "EmployeeId": 7,
+      "PermissionId": 5,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 39,
+      "EmployeeId": 7,
+      "PermissionId": 6,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 40,
+      "EmployeeId": 7,
+      "PermissionId": 7,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 41,
+      "EmployeeId": 7,
+      "PermissionId": 8,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 42,
+      "EmployeeId": 7,
+      "PermissionId": 9,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 43,
+      "EmployeeId": 7,
+      "PermissionId": 10,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 44,
+      "EmployeeId": 7,
+      "PermissionId": 11,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 45,
+      "EmployeeId": 7,
+      "PermissionId": 12,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 46,
+      "EmployeeId": 7,
+      "PermissionId": 13,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 47,
+      "EmployeeId": 7,
+      "PermissionId": 14,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 48,
+      "EmployeeId": 7,
+      "PermissionId": 15,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 49,
+      "EmployeeId": 7,
+      "PermissionId": 17,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 50,
+      "EmployeeId": 7,
+      "PermissionId": 18,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 51,
+      "EmployeeId": 8,
+      "PermissionId": 1,
+      "CanView": 1,
+      "CanAdd": 0,
+      "CanEdit": 0,
+      "CanDelete": 0,
+      "CanAccess": 0
+    },
+    {
+      "EmployeePermissionId": 52,
+      "EmployeeId": 8,
+      "PermissionId": 2,
+      "CanView": 1,
+      "CanAdd": 0,
+      "CanEdit": 0,
+      "CanDelete": 0,
+      "CanAccess": 0
+    },
+    {
+      "EmployeePermissionId": 53,
+      "EmployeeId": 8,
+      "PermissionId": 3,
+      "CanView": 1,
+      "CanAdd": 0,
+      "CanEdit": 0,
+      "CanDelete": 0,
+      "CanAccess": 0
+    },
+    {
+      "EmployeePermissionId": 54,
+      "EmployeeId": 8,
+      "PermissionId": 4,
+      "CanView": 1,
+      "CanAdd": 0,
+      "CanEdit": 0,
+      "CanDelete": 0,
+      "CanAccess": 0
+    },
+    {
+      "EmployeePermissionId": 55,
+      "EmployeeId": 8,
+      "PermissionId": 5,
+      "CanView": 1,
+      "CanAdd": 0,
+      "CanEdit": 0,
+      "CanDelete": 0,
+      "CanAccess": 0
+    },
+    {
+      "EmployeePermissionId": 56,
+      "EmployeeId": 8,
+      "PermissionId": 6,
+      "CanView": 1,
+      "CanAdd": 0,
+      "CanEdit": 0,
+      "CanDelete": 0,
+      "CanAccess": 0
+    },
+    {
+      "EmployeePermissionId": 57,
+      "EmployeeId": 8,
+      "PermissionId": 7,
+      "CanView": 1,
+      "CanAdd": 0,
+      "CanEdit": 0,
+      "CanDelete": 0,
+      "CanAccess": 0
+    },
+    {
+      "EmployeePermissionId": 58,
+      "EmployeeId": 8,
+      "PermissionId": 8,
+      "CanView": 1,
+      "CanAdd": 0,
+      "CanEdit": 0,
+      "CanDelete": 0,
+      "CanAccess": 0
+    },
+    {
+      "EmployeePermissionId": 59,
+      "EmployeeId": 8,
+      "PermissionId": 9,
+      "CanView": 1,
+      "CanAdd": 0,
+      "CanEdit": 0,
+      "CanDelete": 0,
+      "CanAccess": 0
+    },
+    {
+      "EmployeePermissionId": 60,
+      "EmployeeId": 8,
+      "PermissionId": 10,
+      "CanView": 1,
+      "CanAdd": 0,
+      "CanEdit": 0,
+      "CanDelete": 0,
+      "CanAccess": 0
+    },
+    {
+      "EmployeePermissionId": 61,
+      "EmployeeId": 8,
+      "PermissionId": 11,
+      "CanView": 1,
+      "CanAdd": 0,
+      "CanEdit": 0,
+      "CanDelete": 0,
+      "CanAccess": 0
+    },
+    {
+      "EmployeePermissionId": 62,
+      "EmployeeId": 8,
+      "PermissionId": 12,
+      "CanView": 1,
+      "CanAdd": 0,
+      "CanEdit": 0,
+      "CanDelete": 0,
+      "CanAccess": 0
+    },
+    {
+      "EmployeePermissionId": 63,
+      "EmployeeId": 8,
+      "PermissionId": 13,
+      "CanView": 1,
+      "CanAdd": 0,
+      "CanEdit": 0,
+      "CanDelete": 0,
+      "CanAccess": 0
+    },
+    {
+      "EmployeePermissionId": 64,
+      "EmployeeId": 8,
+      "PermissionId": 14,
+      "CanView": 1,
+      "CanAdd": 0,
+      "CanEdit": 0,
+      "CanDelete": 0,
+      "CanAccess": 0
+    },
+    {
+      "EmployeePermissionId": 65,
+      "EmployeeId": 8,
+      "PermissionId": 15,
+      "CanView": 1,
+      "CanAdd": 0,
+      "CanEdit": 0,
+      "CanDelete": 0,
+      "CanAccess": 0
+    },
+    {
+      "EmployeePermissionId": 66,
+      "EmployeeId": 8,
+      "PermissionId": 17,
+      "CanView": 1,
+      "CanAdd": 0,
+      "CanEdit": 0,
+      "CanDelete": 0,
+      "CanAccess": 0
+    },
+    {
+      "EmployeePermissionId": 67,
+      "EmployeeId": 8,
+      "PermissionId": 18,
+      "CanView": 1,
+      "CanAdd": 0,
+      "CanEdit": 0,
+      "CanDelete": 0,
+      "CanAccess": 0
+    },
+    {
+      "EmployeePermissionId": 68,
+      "EmployeeId": 11,
+      "PermissionId": 1,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 69,
+      "EmployeeId": 11,
+      "PermissionId": 2,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 70,
+      "EmployeeId": 11,
+      "PermissionId": 3,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 71,
+      "EmployeeId": 11,
+      "PermissionId": 4,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 72,
+      "EmployeeId": 11,
+      "PermissionId": 5,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 73,
+      "EmployeeId": 11,
+      "PermissionId": 6,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 74,
+      "EmployeeId": 11,
+      "PermissionId": 7,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 75,
+      "EmployeeId": 11,
+      "PermissionId": 8,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 76,
+      "EmployeeId": 11,
+      "PermissionId": 9,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 77,
+      "EmployeeId": 11,
+      "PermissionId": 10,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 78,
+      "EmployeeId": 11,
+      "PermissionId": 11,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 79,
+      "EmployeeId": 11,
+      "PermissionId": 12,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 80,
+      "EmployeeId": 11,
+      "PermissionId": 13,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 81,
+      "EmployeeId": 11,
+      "PermissionId": 14,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 82,
+      "EmployeeId": 11,
+      "PermissionId": 15,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 83,
+      "EmployeeId": 11,
+      "PermissionId": 17,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 84,
+      "EmployeeId": 11,
+      "PermissionId": 18,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 85,
+      "EmployeeId": 11,
+      "PermissionId": 19,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    },
+    {
+      "EmployeePermissionId": 86,
+      "EmployeeId": 11,
+      "PermissionId": 20,
+      "CanView": 1,
+      "CanAdd": 1,
+      "CanEdit": 1,
+      "CanDelete": 1,
+      "CanAccess": 1
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "orgadmin": {
+    "password": "5nmHPDd3QUDFvRDD#9",
+    "hash": "$2a$11$mQH/H/D2a4QF1V/OvvIACO2bve8YGmqHxJ00Dn.M85qewJ8XjLR1y"
+  },
+  "hr": {
+    "password": "f2aCLf7WNhfWpqRg#9",
+    "hash": "$2a$11$gBiGfI1hJsMq8PIP0YlgKOY1iVSJKL2Is0PjAWlBhaHAJ/nNx5.2y"
+  },
+  "hrnoperm": {
+    "password": "Ri7To75g4dscpxQs#9",
+    "hash": "$2a$11$yF8z5jnM0MPC5uGtI/8Hf.T9R8MaxO1cmhtJoryD0o92UZ3uCPBqi"
+  },
+  "mentor": {
+    "password": "r69wfV73zdr5uZMX#9",
+    "hash": "$2a$11$PHjrSa6ODo/x3AOn.3XA2O1gO6K9D31Xal8PQDFCnS5lUZKTtZ0em"
+  },
+  "resign": {
+    "password": "JAccFnPhSXMveNhv#9",
+    "hash": "$2a$11$OPaiKEmmzHHnngrXpDSuQeEhWL1arLz5LMgA2lj.hXKGNExB/Xuoa"
+  },
+  "student": {
+    "password": "68HR8VNUm8rntoqa#9",
+    "hash": "$2a$11$9rrja0n1RjFAORkG/nCzKekiBBu7gaWNDE2f5aGrTvk.1mCIr/Xza"
+  },
+  "org2admin": {
+    "password": "SMmFb9FXtTprSToN#9",
+    "hash": "$2a$11$iNNAiKCjVq9kZ2sGsgPVTuOzclWXK6dr3u/eZzs9uEVErIw65IPn2"
+  },
+  "org2hr": {
+    "password": "gUD3rq5hB8cEYbGX#9",
+    "hash": "$2a$11$YVoWXian7aJQpq0yrZZtyuhNG8aB3T58TOdGK.lQwPLWVdESvpI6W"
+  }
+}

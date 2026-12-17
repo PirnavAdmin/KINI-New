@@ -1,0 +1,90 @@
+{
+ "table": "__EFMigrationsHistory",
+ "createTable": "CREATE TABLE `__efmigrationshistory` (\n  `MigrationId` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  `ProductVersion` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,\n  PRIMARY KEY (`MigrationId`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+ "rows": [
+  {
+   "MigrationId": "20261022092454_InitialCreate",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261027123432_AddPublicCourseVisibility",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261102043945_InitialCreate",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261105050629_AddCourseEnrollmentUpiPaymentWorkflow",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261105070308_AddOrganizationPaymentSettingsPermission",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261106115801_FinalUpiPaymentModuleUpdates",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261111122426_AddGuestEnrollmentSupport",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261118090000_AdoptCourseEnrollmentUpiWorkflow",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261118100000_AddLeaveRequestAttachments",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261118110000_AddCoursePosterUrl",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261118120000_AddOrganizationLogoUrl",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261124163754_AddSuperAdminMfaAndPlatformAuditLog",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261124172441_AddOrganizationLifecycle",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261125005743_AddOrganizationProfileAndTenantCatalogs",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261125015207_AddPlatformSubscriptionBilling",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261125181714_AddFeatureAccessAndPlatformRoles",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261126013534_AddPlatformOperations",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261126142703_AddSubscriptionPaymentSource",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261126154534_AddOrganizationYoupiMerchants",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261127082216_AddEnquirySourceAndOrganization",
+   "ProductVersion": "8.0.18"
+  },
+  {
+   "MigrationId": "20261127101846_AddInstituteWebsites",
+   "ProductVersion": "8.0.18"
+  }
+ ]
+}

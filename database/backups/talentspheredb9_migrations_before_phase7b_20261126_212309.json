@@ -1,0 +1,23 @@
+{
+  "migrations": [
+    "20261022092454_InitialCreate",
+    "20261027123432_AddPublicCourseVisibility",
+    "20261102043945_InitialCreate",
+    "20261105050629_AddCourseEnrollmentUpiPaymentWorkflow",
+    "20261105070308_AddOrganizationPaymentSettingsPermission",
+    "20261106115801_FinalUpiPaymentModuleUpdates",
+    "20261111122426_AddGuestEnrollmentSupport",
+    "20261118090000_AdoptCourseEnrollmentUpiWorkflow",
+    "20261118100000_AddLeaveRequestAttachments",
+    "20261118110000_AddCoursePosterUrl",
+    "20261118120000_AddOrganizationLogoUrl",
+    "20261124163754_AddSuperAdminMfaAndPlatformAuditLog",
+    "20261124172441_AddOrganizationLifecycle",
+    "20261125005743_AddOrganizationProfileAndTenantCatalogs",
+    "20261125015207_AddPlatformSubscriptionBilling",
+    "20261125181714_AddFeatureAccessAndPlatformRoles",
+    "20261126013534_AddPlatformOperations",
+    "20261126142703_AddSubscriptionPaymentSource"
+  ],
+  "organizationYoupiMerchantsExists": false
+}
